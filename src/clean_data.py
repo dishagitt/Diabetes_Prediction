@@ -1,22 +1,25 @@
 import pandas as pd
 
-# Load dataset
 df = pd.read_csv("data/diabetes.csv")
 
 print("Original shape:", df.shape)
 
-# Remove ID because it is not a predictive feature
+# Remove ID
 df = df.drop(columns=["Id"])
 
-print("After removing Id:", df.shape)
-
-# Remove exact duplicate feature/target records
+# Remove duplicates
 df = df.drop_duplicates()
 
-print("After removing duplicates:", df.shape)
+print("Cleaned shape:", df.shape)
 
-print("\n===== TARGET DISTRIBUTION AFTER DEDUPLICATION =====")
+print("\n===== NULL VALUES =====")
+print(df.isnull().sum())
+
+print("\n===== ZERO VALUES =====")
+print((df == 0).sum())
+
+print("\n===== TARGET DISTRIBUTION =====")
 print(df["Outcome"].value_counts())
 
-print("\n===== TARGET PERCENTAGE AFTER DEDUPLICATION =====")
+print("\n===== TARGET PERCENTAGE =====")
 print(df["Outcome"].value_counts(normalize=True) * 100)
